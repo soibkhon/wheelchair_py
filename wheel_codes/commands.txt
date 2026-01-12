@@ -1,0 +1,14 @@
+setup interface by:
+sudo slcand -o -c -s6 /dev/ttyACM0 can0
+
+if no see which port (ACM0 or ACM#)
+ls /dev/ttyACM*
+
+set bitrate:
+sudo ip link set can0 type can bitrate 500000
+
+now link it:
+sudo ip link set up can0
+
+[For the odometry if 4096 resolution is used for the encoder one full rotation of the wheel will increment it value from 0 to 5133 -> 
+4096/(Wheel_d*pi) ] 
